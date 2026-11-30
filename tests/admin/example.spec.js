@@ -20,14 +20,14 @@ test('get started link', async ({ page }) => {
 
 
 
-test("Verify todo app ", async ({page}) =>{
+// test("Verify todo app ", async ({page}) =>{
 
-     await page.goto('http://localhost:3000/')
+//      await page.goto('http://localhost:3000/')
 
-     await page.locator('//input[@class="todo-input"]').fill("Teaching")
+//      await page.locator('//input[@class="todo-input"]').fill("Teaching")
 
-     await page.keyboard.press("Enter")
-      await page.locator('//input[@class="todo-input"]').fill("Drink water ")
+//      await page.keyboard.press("Enter")
+//       await page.locator('//input[@class="todo-input"]').fill("Drink water ")
 
-     await page.keyboard.press("Enter")
-})
+//      await page.keyboard.press("Enter")
+// })

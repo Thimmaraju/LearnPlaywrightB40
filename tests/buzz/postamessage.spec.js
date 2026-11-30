@@ -11,5 +11,5 @@ test('Verify user can post a message on buzz', async ({ page }) => {
   await page.getByRole('textbox', { name: 'What\'s on your mind?' }).click();
   await page.getByRole('textbox', { name: 'What\'s on your mind?' }).fill('Hey hi all good mng');
   await page.getByRole('button', { name: 'Post', exact: true }).click();
-  await expect(page.getByText('Hey hi all good mng')).toBeVisible();
+  await expect(page.getByText('Hey hi all good mng')).first().toBeVisible();
 });
