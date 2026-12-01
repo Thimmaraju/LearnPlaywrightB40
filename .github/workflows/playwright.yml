@@ -8,6 +8,10 @@ on:
     - cron: '30 21 * * *'
 jobs:
   test:
+    environment: QA
+    env:
+      APP_USERNAME: ${{ secrets.APP_USERNAME }}
+      APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
     timeout-minutes: 60
     runs-on: ubuntu-latest   # windows-latest  #macos-latest
     steps:
