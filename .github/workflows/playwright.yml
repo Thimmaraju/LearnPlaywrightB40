@@ -12,6 +12,7 @@ jobs:
     env:
       APP_USERNAME: ${{ secrets.APP_USERNAME }}
       APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+      DLNUMBER: ${{ secrets.DLNUMBER }}
     timeout-minutes: 60
     runs-on: ubuntu-latest   # windows-latest  #macos-latest
     steps:

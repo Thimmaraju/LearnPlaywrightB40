@@ -31,6 +31,29 @@ For a complete browser setup on Linux CI, use:
 npx playwright install --with-deps
 ```
 
+## Environment Variables
+
+[playwright.config.js](playwright.config.js) loads values from a local `.env` file using `dotenv`. Create the file in the project root:
+
+```dotenv
+APP_USERNAME=Admin
+APP_PASSWORD=admin123
+DLNUMBER=your-test-value
+```
+
+| Variable | Required | Used by |
+| --- | --- | --- |
+| `APP_USERNAME` | Yes | OrangeHRM login tests |
+| `APP_PASSWORD` | Yes | OrangeHRM login tests |
+| `DLNUMBER` | Test-specific | The Add Job Title test's note field |
+| `CI` | No | Playwright configuration to detect a CI environment |
+
+- `.env` is ignored by Git. Do not commit credentials or other secrets.
+- `CI` is normally set automatically by the CI runner.
+- In GitHub Actions, configure `APP_USERNAME` and `APP_PASSWORD` as secrets in the repository or `QA` environment. [.github/workflows/playwright.yml](.github/workflows/playwright.yml) maps both secrets to environment variables.
+- If `DLNUMBER` is needed in CI, add it to the workflow environment or as a GitHub Actions secret before running the tests.
+- Missing environment variables may cause login or test-input steps to fail.
+
 ## Running Tests
 
 Run the complete configured test suite:
