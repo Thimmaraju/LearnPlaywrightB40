@@ -1,6 +1,6 @@
 {
-    "fullname": "Dhasharath",
-    "email": "abcd@gmail.com",
-    "permanentaddress" : "Kurnool",
-    "currentaddress": "Bangalore"
+    "fullname": "John Doe",
+    "email": "john.doe@example.com",
+    "permanentaddress": "456 Oak Avenue, Springfield",
+    "currentaddress": "123 Main Street, Springfield"
 }

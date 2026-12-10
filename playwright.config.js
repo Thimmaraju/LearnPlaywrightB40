@@ -41,7 +41,7 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     baseURL: "https://opensource-demo.orangehrmlive.com",
     headless: true,
-    //testIdAttribute
+    testIdAttribute: "dbsqa",
     //geolocation
     viewport: {width: 2400, height : 2400},
     trace: "on",
