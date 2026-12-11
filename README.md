@@ -1,39 +1,75 @@
 # Learn Playwright B40
 
-Playwright test automation project for the OrangeHRM demo application, with additional examples and local-app test coverage.
+A JavaScript Playwright automation project covering the OrangeHRM demo application and additional practice scenarios.
 
-## Test Areas
+## What is covered
 
 - Login validation
-- PIM: add employee
-- Admin: add job title
-- Buzz: post a message
-- Playwright website navigation examples
-- Local todo application example
+- PIM employee search and employee creation
+- Admin job categories, job titles, pay grades, work shifts, and employment status
+- Buzz posts
+- Recruitment job posts
+- Time attendance
+- Claims submission
+- DemoQA text box automation
+- Playwright and page-object examples
+
+## Project structure
+
+```text
+.github/
+  workflows/playwright.yml  GitHub Actions Playwright workflow
+pages/
+  login.page.js             Login page object
+  admin/
+    job-category.page.js    Admin job-category page object
+testdata/
+  admin/                    Admin module test data
+  buzz/                     Buzz test data
+  PIM/                      PIM test data
+  recruitment/              Recruitment test data
+  time/                     Attendance test data
+  demoqadata.json           DemoQA form data
+  login.json                Login test data
+tests/
+  admin/                    Admin module specifications
+  buzz/                     Buzz module specifications
+  cliams/                   Claims specifications
+  PIM/                      PIM module specifications
+  recruitment/              Recruitment specifications
+  time/                     Time and attendance specifications
+  demoqa.spec.js            DemoQA specification
+  login.spec.js             Login specifications
+playwright.config.js         Playwright test configuration
+package.json                 npm dependencies
+package-lock.json            Locked npm dependencies
+.env                         Local environment variables (Git-ignored)
+```
 
 ## Prerequisites
 
-- Node.js (LTS release recommended)
+- Node.js LTS
 - npm
-- Playwright browser binaries
-- Internet access for the OrangeHRM demo site
+- Internet access for the OrangeHRM demo and DemoQA practice sites
 
-## Setup
+## Installation
+
+Install the project dependencies and Playwright browsers:
 
 ```powershell
-npm install
+npm ci
 npx playwright install
 ```
 
-For a complete browser setup on Linux CI, use:
+For an Ubuntu or GitHub Actions environment:
 
 ```powershell
 npx playwright install --with-deps
 ```
 
-## Environment Variables
+## Environment variables
 
-[playwright.config.js](playwright.config.js) loads values from a local `.env` file using `dotenv`. Create the file in the project root:
+Create a `.env` file in the project root:
 
 ```dotenv
 APP_USERNAME=Admin
@@ -41,43 +77,42 @@ APP_PASSWORD=admin123
 DLNUMBER=your-test-value
 ```
 
-| Variable | Required | Used by |
-| --- | --- | --- |
-| `APP_USERNAME` | Yes | OrangeHRM login tests |
-| `APP_PASSWORD` | Yes | OrangeHRM login tests |
-| `DLNUMBER` | Test-specific | The Add Job Title test's note field |
-| `CI` | No | Playwright configuration to detect a CI environment |
+| Variable | Used for |
+| --- | --- |
+| `APP_USERNAME` | OrangeHRM username in PIM and Admin tests |
+| `APP_PASSWORD` | OrangeHRM password in PIM and Admin tests |
+| `DLNUMBER` | Optional note text used by the job-title test |
+| `CI` | Set automatically by CI; enables CI-specific Playwright behavior |
 
-- `.env` is ignored by Git. Do not commit credentials or other secrets.
-- `CI` is normally set automatically by the CI runner.
-- In GitHub Actions, configure `APP_USERNAME` and `APP_PASSWORD` as secrets in the repository or `QA` environment. [.github/workflows/playwright.yml](.github/workflows/playwright.yml) maps both secrets to environment variables.
-- If `DLNUMBER` is needed in CI, add it to the workflow environment or as a GitHub Actions secret before running the tests.
-- Missing environment variables may cause login or test-input steps to fail.
+Do not commit `.env` or credentials. The repository also contains public demo credentials in `testdata/login.json`.
 
-## Running Tests
+In GitHub Actions, configure `APP_USERNAME`, `APP_PASSWORD`, and optionally `DLNUMBER` as secrets for the `QA` environment.
 
-Run the complete configured test suite:
+## Running tests
+
+Run the complete suite:
 
 ```powershell
 npx playwright test
 ```
 
-Run tests with Playwright UI mode:
+Run in Playwright UI mode:
 
 ```powershell
 npx playwright test --ui
 ```
 
-Run a specific test file:
+Run one specification:
 
 ```powershell
 npx playwright test tests/login.spec.js
 npx playwright test tests/PIM/addemployee.spec.js
-npx playwright test tests/admin/addjobtitle.spec.js
+npx playwright test tests/admin/addjobcategory.spec.js
 npx playwright test tests/buzz/postamessage.spec.js
+npx playwright test tests/recruitment/addjobpost.spec.js
 ```
 
-Run tests in a named project:
+Run a configured browser project:
 
 ```powershell
 npx playwright test --project=chromium
@@ -91,53 +126,54 @@ Open the latest HTML report:
 npx playwright show-report
 ```
 
-## Project Structure
-
-```text
-.github/workflows/       GitHub Actions Playwright workflow
-testdata/                JSON test data
-tests/                   Playwright test specifications
-  PIM/                   PIM module tests
-  admin/                 Admin module tests
-  buzz/                  Buzz module tests
-playwright.config.js     Playwright configuration
-package.json             npm dependencies and project metadata
-```
-
 ## Configuration
 
-[playwright.config.js](playwright.config.js) uses:
+[playwright.config.js](playwright.config.js) configures:
 
-- OrangeHRM demo URL: `https://opensource-demo.orangehrmlive.com`
+- OrangeHRM base URL: `https://opensource-demo.orangehrmlive.com`
 - Test directory: `tests/`
-- Chromium, Microsoft Edge, and Google Chrome projects
-- 3 local workers and up to 2 retries
+- Chromium project
+- Microsoft Edge project using the `msedge` channel
+- Google Chrome project using the `chrome` channel
+- 3 local workers, 5 workers in CI
+- 2 retries
+- 120-second test timeout
+- 20-second assertion timeout
+- One-hour global timeout
 - HTML and list reporters
 - Trace, screenshot, and video recording
-- 60-second test timeout and 20-second expectation timeout
+- Headless execution
 
-Browser execution is headed by default in UI mode and headless in normal test runs.
+The project currently exposes no npm scripts; run commands directly through `npx playwright`.
 
-## Test Data
+## Test data
 
-Login and module data are stored in JSON files under [testdata/](testdata/). Update these files to change credentials or test values without editing the test specifications.
+The JSON files in [testdata/](testdata/) supply inputs for the login, PIM, Admin, Buzz, Recruitment, Time, and DemoQA specifications. Module tests in [tests/](tests/) import the data where applicable.
 
-The included OrangeHRM tests use the demo site's standard credentials:
+The OrangeHRM demo may reject actions or change locators when the external demo service is modified or unavailable.
 
-- Username: `Admin`
-- Password: `admin123`
+## Page objects
 
-The demo credentials are public demo values and may change if the site is modified or unavailable.
+Reusable page classes are located in [pages/](pages/). New reusable selectors and actions should be added here when they are shared by multiple specifications.
 
-## Generated Files
+## Generated output
 
-Playwright output is generated in ignored directories:
+The following directories are generated and Git-ignored:
 
-- `test-results/` - traces, screenshots, videos, and failure artifacts
-- `playwright-report/` - HTML test report
-
-Do not commit generated browser reports or test artifacts.
+- `test-results/` - failure artifacts, traces, screenshots, and videos
+- `playwright-report/` - HTML report
 
 ## CI
 
-[.github/workflows/playwright.yml](.github/workflows/playwright.yml) runs the Playwright suite on pushes and pull requests targeting `main` or `master`. It installs dependencies and browsers, executes tests, and uploads the HTML report as a workflow artifact.
+[.github/workflows/playwright.yml](.github/workflows/playwright.yml) runs on:
+
+- Pushes and pull requests targeting `main` or `master`
+- A scheduled cron trigger
+
+The workflow:
+
+1. Uses the `QA` environment and its secrets
+2. Installs dependencies with `npm ci`
+3. Installs browser dependencies
+4. Runs the Chromium project
+5. Uploads `playwright-report/` as an artifact
