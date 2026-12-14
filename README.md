@@ -12,6 +12,7 @@ A JavaScript Playwright automation project covering the OrangeHRM demo applicati
 - Time attendance
 - Claims submission
 - DemoQA text box automation
+- Automation Testing Practice data entry form
 - Playwright and page-object examples
 
 ## Project structure
@@ -29,6 +30,8 @@ testdata/
   PIM/                      PIM test data
   recruitment/              Recruitment test data
   time/                     Attendance test data
+  automationpractice/
+    form.json               Data entry form test data
   demoqadata.json           DemoQA form data
   login.json                Login test data
 tests/
@@ -38,6 +41,8 @@ tests/
   PIM/                      PIM module specifications
   recruitment/              Recruitment specifications
   time/                     Time and attendance specifications
+  automationpractice-form.spec.js
+                            Data entry form test (direct selectors, no POM)
   demoqa.spec.js            DemoQA specification
   login.spec.js             Login specifications
 playwright.config.js         Playwright test configuration
@@ -50,7 +55,7 @@ package-lock.json            Locked npm dependencies
 
 - Node.js LTS
 - npm
-- Internet access for the OrangeHRM demo and DemoQA practice sites
+- Internet access for the OrangeHRM demo and practice sites
 
 ## Installation
 
@@ -110,6 +115,7 @@ npx playwright test tests/PIM/addemployee.spec.js
 npx playwright test tests/admin/addjobcategory.spec.js
 npx playwright test tests/buzz/postamessage.spec.js
 npx playwright test tests/recruitment/addjobpost.spec.js
+npx playwright test tests/automationpractice-form.spec.js
 ```
 
 Run a configured browser project:
@@ -148,7 +154,7 @@ The project currently exposes no npm scripts; run commands directly through `npx
 
 ## Test data
 
-The JSON files in [testdata/](testdata/) supply inputs for the login, PIM, Admin, Buzz, Recruitment, Time, and DemoQA specifications. Module tests in [tests/](tests/) import the data where applicable.
+The JSON files in [testdata/](testdata/) supply inputs for the login, PIM, Admin, Buzz, Recruitment, Time, DemoQA, and Automation Testing Practice specifications. Module tests in [tests/](tests/) import the data where applicable.
 
 The OrangeHRM demo may reject actions or change locators when the external demo service is modified or unavailable.
 
