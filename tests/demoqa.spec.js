@@ -3,12 +3,16 @@ import { test, expect } from "@playwright/test";
 import data from "../testdata/demoqadata.json";
 
 test("Verify Text Box form submission", async ({ page }) => {
-  await page.goto("https://demoqa.com/text-box");
 
-  await page.getByRole("textbox", { name: "Full Name" }).fill(data.fullname);
+
+  await page.goto('https://demoqa.com/text-box');
+
+  await page.getByRole("textbox", { name: "Full Name" }).fill("bhefhb");
+
+  //x = "Raju" // chnaging value is not alalowed 
   await page.getByRole("textbox", { name: "name@example.com" }).fill(data.email);
   await page.getByRole("textbox", { name: "Current Address" }).fill(data.currentaddress);
-  await page.locator("#permanentAddress").fill(data.permanentaddress);
+  await page.locator("#permanentAddress").fill(x);
 
   await page.getByRole("button", { name: "Submit" }).click();
 

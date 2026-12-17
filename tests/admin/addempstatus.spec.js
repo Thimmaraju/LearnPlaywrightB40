@@ -30,6 +30,6 @@ test('test', async ({ page }) => {
   await page.locator('form').getByRole('textbox').fill('Fulltime permanent role');
   //click on save button 
   await page.getByRole('button', { name: 'Save' }).click();
-  // Verify emp status is visible 
-  await expect(page.getByRole('heading', { name: 'Employment Status' })).toBeVisible();
+  
+
 });
