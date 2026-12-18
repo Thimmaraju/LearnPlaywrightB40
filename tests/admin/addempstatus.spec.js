@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-test('test', async ({ page }) => {
+test('test', async ({ page, browserName }) => {
+
+
+  
+
 
   //Launching URl 
   await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
@@ -30,6 +34,6 @@ test('test', async ({ page }) => {
   await page.locator('form').getByRole('textbox').fill('Fulltime permanent role');
   //click on save button 
   await page.getByRole('button', { name: 'Save' }).click();
-  
+
 
 });
