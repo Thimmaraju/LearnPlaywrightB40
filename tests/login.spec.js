@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import logindata from "../testdata/login.json"
 
 
-test.only('Login with valid credentials', async ({ page }) => {
+test('Login with valid credentials', async ({ page }) => {
 
   let  username = "Admin"
   let password = "admin123"
@@ -79,7 +79,7 @@ test('Login with inValid username and invalid password', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Login' }).click();
   
-  await expect(page.getByText('Invalid credentials')).toBeVisible();
+  await expect(page.getByText('Invalid credentials Raju')).toBeVisible();
 });
 
 
