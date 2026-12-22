@@ -52,7 +52,7 @@ const jobtiles = {
     title3 : "SDET 3",
 }
 
-//for in loop 
+//for in loop  // es6 
 
 
 for(let title in jobtiles){
@@ -61,5 +61,5 @@ for(let title in jobtiles){
 
     console.log(jobtiles[title])
 
-      console.log("loop ends")
+    console.log("loop ends")
 }
