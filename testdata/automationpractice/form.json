@@ -1,0 +1,23 @@
+{
+  "url": "https://testautomationpractice.blogspot.com/",
+  "name": "Alex Morgan",
+  "email": "alex.morgan@example.com",
+  "phone": "5551234567",
+  "address": "123 Sample Street, Testville",
+  "gender": "Female",
+  "days": ["Monday", "Wednesday"],
+  "country": "Canada",
+  "color": "Blue",
+  "sortedList": "Dog",
+  "datePicker1": "12/15/2026",
+  "datePicker2": {
+    "day": "16",
+    "month": "Dec",
+    "year": "2026",
+    "value": "16/12/2026"
+  },
+  "dateRange": {
+    "start": "2026-12-15",
+    "end": "2026-12-20"
+  }
+}
