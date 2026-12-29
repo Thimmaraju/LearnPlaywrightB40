@@ -1,23 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-import jobCategoryData from '../../testdata/admin/addjobcategory.json';
 import { LoginPage } from '../../pages/login.page.js';
 import { JobCategoryPage } from '../../pages/admin/job-category.page.js';
+import { loginAsAdmin } from '../../utilities/auth.js';
+import { createUniqueName, loadTestData } from '../../utilities/test-data.js';
 
 test('Verify admin can add a job category', async ({ page }) => {
-  const username = process.env.APP_USERNAME;
-  const password = process.env.APP_PASSWORD;
-  if (!username || !password) {
-    throw new Error('Set APP_USERNAME and APP_PASSWORD to run this test.');
-  }
-
-  const jobCategoryName = `${jobCategoryData.namePrefix} ${Date.now()}`;
-
-  const loginPage = new LoginPage(page);
+  const jobCategoryData = loadTestData('admin/addjobcategory.json');
+  const jobCategoryName = createUniqueName(jobCategoryData.namePrefix);
   const jobCategoryPage = new JobCategoryPage(page);
 
-  await loginPage.open();
-  await loginPage.login(username, password);
+  const loginPage = await loginAsAdmin(page);
   await expect(loginPage.dashboardMarker).toBeVisible();
 
   await jobCategoryPage.navigateToList();

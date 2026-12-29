@@ -1,20 +1,13 @@
 import { test, expect } from '@playwright/test';
 
 import workShiftData from '../../testdata/admin/addworkshift.json';
+import { loginAsAdmin } from '../../utilities/auth.js';
+import { createUniqueName } from '../../utilities/test-data.js';
 
 test('Verify admin can add a work shift', async ({ page }) => {
-  const username = process.env.APP_USERNAME;
-  const password = process.env.APP_PASSWORD;
-  if (!username || !password) {
-    throw new Error('Set APP_USERNAME and APP_PASSWORD to run this test.');
-  }
+  const shiftName = createUniqueName(workShiftData.namePrefix);
 
-  const shiftName = `${workShiftData.namePrefix} ${Date.now()}`;
-
-  await page.goto('/web/index.php/auth/login');
-  await page.getByRole('textbox', { name: 'Username' }).fill(username);
-  await page.getByRole('textbox', { name: 'Password' }).fill(password);
-  await page.getByRole('button', { name: 'Login' }).click();
+  await loginAsAdmin(page);
   await expect(page.getByText('My Actions')).toBeVisible();
 
   await page.getByRole('link', { name: 'Admin' }).click();

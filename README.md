@@ -24,6 +24,9 @@ pages/
   login.page.js             Login page object
   admin/
     job-category.page.js    Admin job-category page object
+utilities/
+  auth.js                   Shared OrangeHRM admin sign-in helper
+  test-data.js              JSON loader and generated test data helpers
 testdata/
   admin/                    Admin module test data
   buzz/                     Buzz test data
@@ -150,11 +153,21 @@ npx playwright show-report
 - Trace, screenshot, and video recording
 - Headless execution
 
-The project currently exposes no npm scripts; run commands directly through `npx playwright`.
+Common test commands are available as npm scripts:
+
+```powershell
+npm test
+npm run test:ui
+npm run test:headed
+```
+
+You can still pass Playwright options through npm, for example `npm test -- tests/login.spec.js`.
 
 ## Test data
 
 The JSON files in [testdata/](testdata/) supply inputs for the login, PIM, Admin, Buzz, Recruitment, Time, DemoQA, and Automation Testing Practice specifications. Module tests in [tests/](tests/) import the data where applicable.
+
+[utilities/test-data.js](utilities/test-data.js) provides a path-checked `loadTestData()` helper, generated employee details, and unique names for data-entry tests. [utilities/auth.js](utilities/auth.js) provides `loginAsAdmin(page)`, which uses the configured `APP_USERNAME` and `APP_PASSWORD` values and the shared login page object.
 
 The OrangeHRM demo may reject actions or change locators when the external demo service is modified or unavailable.
 
