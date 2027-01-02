@@ -5,7 +5,7 @@ const jobtitle = "Test JOb title"
 for(let i=1 ; i<=5; i++){
 
     test(`Verify user can add job title ${i}`, async ({ page }) => {
-    await page.goto('/web/index.php/auth/login');
+    await  page.goto('/web/index.php/auth/login')
     await page.getByRole('textbox', { name: 'Username' }).fill(process.env.APP_USERNAME);
     await page.getByRole('textbox', { name: 'Password' }).fill(process.env.APP_PASSWORD);
     await page.getByRole('button', { name: 'Login' }).click();
